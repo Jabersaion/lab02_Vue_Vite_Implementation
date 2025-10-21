@@ -12,14 +12,16 @@ onMounted(() => {
     .then((response) => {
       events.value = response.data
     })
+    .catch((error) => {
+      console.error('There was an error!', error)
+    })
 })
 </script>
 
 <template>
-  <h1>Events For Good</h1>
-  <!-- new element -->
+  <h1>Events For Good <span v-if="events">({{ events.length }})</span></h1>
   <div class="events">
-    <div v-for="event in events" :key="event.id">
+    <div v-for="event in (events || [])" :key="event.id">
       <EventCard :event="event" />
       <EventMeta :event="event" />
     </div>

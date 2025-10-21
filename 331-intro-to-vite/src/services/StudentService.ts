@@ -12,5 +12,9 @@ const apiClient = axios.create({
 export default {
   getStudents() {
     return apiClient.get('/students')
+  },
+  // 新增：获取单个学生详情
+  getStudent() {
+    return apiClient.get('/student')
   }
 }

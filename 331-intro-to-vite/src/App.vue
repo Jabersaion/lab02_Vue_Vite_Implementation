@@ -3,18 +3,17 @@ import { RouterLink, RouterView } from 'vue-router'
 </script>
 
 <template>
-  <div id="layout">
-    <header>
-      <div class="wrapper">
-        <nav>
-          <RouterLink to="/">Event</RouterLink> |
-          <RouterLink to="/about">About</RouterLink>
-        </nav>
-      </div>
-    </header>
-
-    <RouterView />
-  </div>
+  <header>
+    <div class="wrapper">
+      <nav>
+        <RouterLink to="/">Events</RouterLink>
+        <RouterLink to="/students">Students</RouterLink>
+        <RouterLink to="/student">Student</RouterLink>
+        <RouterLink to="/about">About</RouterLink>
+      </nav>
+    </div>
+  </header>
+  <RouterView />
 </template>
 
 <style>
@@ -28,6 +27,10 @@ import { RouterLink, RouterView } from 'vue-router'
 
 nav {
   padding: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
 }
 
 nav a {
